@@ -6,55 +6,83 @@
 {% if selected_category_slug and categories %}
   {% assign selected_category = categories | where: 'slug', selected_category_slug | first %}
 {% endif %}
+{% assign featured_product = products | first %}
 
-<section class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#071226]/80 px-6 py-16 text-center sm:px-10 lg:px-16 lg:py-24">
-  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(37,99,235,0.24),transparent_62%)]" aria-hidden="true"></div>
-  <div class="relative mx-auto max-w-4xl">
-    <p class="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-price/30 bg-price/10 px-4 py-2 font-mono text-[10px] font-semibold tracking-[0.18em] text-price">
-      <span class="size-1.5 rounded-full bg-price" aria-hidden="true"></span>
-      VYRE <span class="text-white/30">/</span> GAME TOOLS
-    </p>
-    <h1 class="mx-auto max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
-      {{ settings.hero_heading | default: store.headline | default: store.name }}
-    </h1>
-    {% if settings.hero_text != blank %}
-      <p class="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/60 sm:text-base">{{ settings.hero_text }}</p>
-    {% endif %}
-    <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
-      <a href="#products" class="inline-flex items-center gap-3 rounded-xl bg-price px-6 py-3.5 text-sm font-semibold text-[#06101f] shadow-lg shadow-price/20 transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-price">
-        Browse products <span aria-hidden="true">→</span>
-      </a>
-      <a href="/orders" class="inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-price">
-        Your orders
-      </a>
+<section class="relative isolate overflow-hidden rounded-[2rem] border border-blue-300/15 bg-[#071226]/90 px-6 py-10 shadow-2xl shadow-blue-950/30 sm:px-10 lg:px-14 lg:py-14">
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_22%_0%,rgba(37,99,235,0.28),transparent_58%),radial-gradient(ellipse_at_100%_100%,rgba(14,116,255,0.14),transparent_55%)]" aria-hidden="true"></div>
+  <div class="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+    <div class="py-2 text-center lg:text-left">
+      <h1 class="max-w-3xl text-4xl font-semibold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl">
+        {{ settings.hero_heading | default: store.headline | default: store.name }}
+      </h1>
+      {% if settings.hero_text != blank %}
+        <p class="mx-auto mt-6 max-w-xl text-sm leading-7 text-white/65 sm:text-base lg:mx-0">{{ settings.hero_text }}</p>
+      {% endif %}
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+        <a href="#products" class="inline-flex items-center gap-3 rounded-xl bg-price px-6 py-3.5 text-sm font-semibold text-[#06101f] shadow-lg shadow-price/25 transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-price">
+          Browse products <span aria-hidden="true">→</span>
+        </a>
+        <a href="/orders" class="inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/25 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-price">
+          Your orders
+        </a>
+      </div>
+      {% if settings.show_customer_count and store.customerCount > 50 %}
+        <p class="mt-7 inline-flex items-center gap-2 text-xs text-white/60">
+          <span class="size-2 rounded-full bg-price shadow-[0_0_14px_var(--color-price)]" aria-hidden="true"></span>
+          {{ store.customerCount }}+ customers
+        </p>
+      {% endif %}
     </div>
-    {% if settings.show_customer_count and store.customerCount > 50 %}
-      <p class="mt-7 inline-flex items-center gap-2 text-xs text-white/55">
-        <img src="{{ 'check.svg' | asset_url }}" alt="" height="16" width="16">
-        {{ store.customerCount }}+ customers
-      </p>
+
+    {% if featured_product %}
+      <a href="/products/{{ featured_product.urlSlug }}" class="group relative block overflow-hidden rounded-3xl border border-white/15 bg-card shadow-2xl shadow-black/40 transition duration-300 hover:-translate-y-1 hover:border-price/50">
+        <div class="absolute inset-0 z-10 bg-gradient-to-t from-[#050914] via-[#050914]/10 to-transparent" aria-hidden="true"></div>
+        <div class="aspect-[4/3] overflow-hidden bg-well">
+          {% if featured_product.firstImageUrl %}
+            {{ featured_product.firstImageUrl | image_tag: alt: featured_product.name, class: 'size-full object-cover transition duration-700 group-hover:scale-105', widths: '480, 720, 960, 1200', sizes: '(min-width: 1024px) 42vw, 100vw' }}
+          {% else %}
+            {% render 'product-placeholder' %}
+          {% endif %}
+        </div>
+        <div class="absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-4 p-5 sm:p-7">
+          <div class="min-w-0">
+            <p class="mb-2 text-xs font-medium uppercase tracking-[0.16em] text-blue-200/80">Featured product</p>
+            <h2 class="truncate text-xl font-semibold text-white sm:text-2xl">{{ featured_product.name }}</h2>
+            {% if featured_product.lowestVariantPrice %}
+              <p class="mt-1 text-sm text-white/60">Starting from <span class="font-mono font-semibold text-white">{{ featured_product.lowestVariantPrice | money }}</span></p>
+            {% endif %}
+          </div>
+          <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-price text-lg font-semibold text-[#06101f] transition group-hover:translate-x-1" aria-hidden="true">→</span>
+        </div>
+      </a>
     {% endif %}
   </div>
 </section>
 
-<section aria-label="Store information" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-  <article class="rounded-2xl border border-white/10 bg-card/80 p-6">
-    <p class="mb-3 font-mono text-xs font-semibold tracking-[0.16em] text-price">01 / PRODUCT DETAILS</p>
-    <h2 class="text-lg font-semibold text-white">Choose with clarity.</h2>
-    <p class="mt-2 text-sm leading-6 text-white/55">Review each product page for its description, options, and current price.</p>
+<section aria-label="Store information" class="grid gap-4 {% if store.supportEmail %}sm:grid-cols-2 lg:grid-cols-3{% else %}sm:grid-cols-2{% endif %}">
+  <article class="group rounded-2xl border border-white/10 bg-card/75 p-6 transition hover:border-price/35 hover:bg-card">
+    <div class="mb-5 grid size-11 place-items-center rounded-xl bg-blue-500/10 text-price" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" class="size-5" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+    </div>
+    <h2 class="text-lg font-semibold text-white">Know what you’re choosing.</h2>
+    <p class="mt-2 text-sm leading-6 text-white/55">Check each product’s description, available options, and current price before ordering.</p>
   </article>
-  <article class="rounded-2xl border border-white/10 bg-card/80 p-6">
-    <p class="mb-3 font-mono text-xs font-semibold tracking-[0.16em] text-price">02 / YOUR ACCOUNT</p>
-    <h2 class="text-lg font-semibold text-white">Purchases in one place.</h2>
-    <p class="mt-2 text-sm leading-6 text-white/55">Open your orders to view purchase details and available downloads.</p>
-    <a href="/orders" class="mt-4 inline-flex text-sm font-medium text-price underline-offset-4 hover:underline">View orders <span class="ml-2" aria-hidden="true">→</span></a>
+  <article class="group rounded-2xl border border-white/10 bg-card/75 p-6 transition hover:border-price/35 hover:bg-card">
+    <div class="mb-5 grid size-11 place-items-center rounded-xl bg-blue-500/10 text-price" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" class="size-5" stroke="currentColor" stroke-width="1.7"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v10a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>
+    </div>
+    <h2 class="text-lg font-semibold text-white">Your purchases, together.</h2>
+    <p class="mt-2 text-sm leading-6 text-white/55">Open your account to find order details and any downloads available for your purchases.</p>
+    <a href="/orders" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-price transition group-hover:gap-3">View orders <span aria-hidden="true">→</span></a>
   </article>
   {% if store.supportEmail %}
-    <article class="rounded-2xl border border-white/10 bg-card/80 p-6 sm:col-span-2 lg:col-span-1">
-      <p class="mb-3 font-mono text-xs font-semibold tracking-[0.16em] text-price">03 / SUPPORT</p>
-      <h2 class="text-lg font-semibold text-white">Need a hand?</h2>
-      <p class="mt-2 text-sm leading-6 text-white/55">Contact the store directly if you have a question before or after ordering.</p>
-      <a href="mailto:{{ store.supportEmail }}" class="mt-4 inline-flex text-sm font-medium text-price underline-offset-4 hover:underline">Email support <span class="ml-2" aria-hidden="true">→</span></a>
+    <article class="group rounded-2xl border border-white/10 bg-card/75 p-6 transition hover:border-price/35 hover:bg-card">
+      <div class="mb-5 grid size-11 place-items-center rounded-xl bg-blue-500/10 text-price" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" class="size-5" stroke="currentColor" stroke-width="1.7"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><path d="m5 7 7 5 7-5"/></svg>
+      </div>
+      <h2 class="text-lg font-semibold text-white">Talk to the store.</h2>
+      <p class="mt-2 text-sm leading-6 text-white/55">Get in touch if you have a question before or after placing an order.</p>
+      <a href="mailto:{{ store.supportEmail }}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-price transition group-hover:gap-3">Contact support <span aria-hidden="true">→</span></a>
     </article>
   {% endif %}
 </section>
@@ -62,8 +90,8 @@
 <section id="products" class="scroll-mt-8">
   <div class="mb-7 flex flex-col gap-5 min-[580px]:flex-row min-[580px]:items-end min-[580px]:justify-between">
     <div>
-      <p class="mb-2 font-mono text-xs font-semibold tracking-[0.18em] text-price">THE CATALOG</p>
-      <h2 class="text-2xl font-semibold tracking-tight text-white lg:text-3xl">Products for your setup.</h2>
+      <h2 class="text-2xl font-semibold tracking-tight text-white lg:text-3xl">Explore the catalog.</h2>
+      <p class="mt-2 text-sm text-white/50">Product details and pricing are listed on each page.</p>
     </div>
     {% if settings.show_category_filter %}
       <form method="get" action="/" class="flex min-h-10 w-fit max-w-full min-w-0 items-center rounded-xl border border-white/10 bg-card px-4 py-2 text-sm focus-within:ring-1 focus-within:ring-price [&_nz-categories-dropdown]:min-w-0 [&_select]:max-w-full [&_select]:text-ellipsis">
