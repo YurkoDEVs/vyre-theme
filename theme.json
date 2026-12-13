@@ -1,10 +1,14 @@
 {
-  "name": "Starter Theme",
-  "description": "A clean, minimal starter theme for Novinzo storefronts. Perfect for customization.",
-  "author": "Novinzo",
-  "tags": ["minimal", "starter", "clean"],
+  "name": "Vyre",
+  "description": "A refined blue storefront for premium game tools.",
+  "author": "Vyre",
+  "tags": [
+    "gaming",
+    "digital tools",
+    "blue"
+  ],
   "version": "1.5.7",
-  "changelog": "The order page offers swaps and returns of shipped items when the store has the physical goods plugin and takes them",
+  "changelog": "Vyre blue storefront: deep navy surfaces, electric blue accents, and a branded home page.",
   "status": "published",
   "extends": "starter@1.5.7",
   "settings": [
@@ -12,21 +16,21 @@
       "id": "accent_color",
       "type": "color",
       "label": "Accent colour",
-      "default": "#d4f264"
+      "default": "#4C9AFF"
     },
     {
       "id": "hero_heading",
       "type": "text",
       "label": "Heading",
       "group": "Home page",
-      "default": ""
+      "default": "Precision starts here."
     },
     {
       "id": "hero_text",
       "type": "textarea",
       "label": "Text under the heading",
       "group": "Home page",
-      "default": "Browse our full catalog."
+      "default": "A focused catalog of premium game tools, with compatibility, access, and update details made clear."
     },
     {
       "id": "show_customer_count",
