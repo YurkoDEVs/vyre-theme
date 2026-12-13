@@ -1,5 +1,8 @@
-{%- comment -%} The stand-in a store without a logo gets, matching the login and orders pages. {%- endcomment -%}
-<span
-  class="block {{ logo_size | default: 'size-8' }} shrink-0 rounded-full bg-[radial-gradient(circle_at_30%_25%,#eff6ff,#7dd3fc_45%,#38bdf8)]"
-  aria-hidden="true"
-></span>
+{%- comment -%} Compact blue Vyre mark for stores without an uploaded logo. {%- endcomment -%}
+<span class="grid {{ logo_size | default: 'size-8' }} shrink-0 place-items-center rounded-xl border border-blue-300/25 bg-gradient-to-br from-blue-400/20 to-blue-950/60 text-blue-300 shadow-lg shadow-blue-950/30" aria-hidden="true">
+  <svg viewBox="0 0 32 32" fill="none" class="size-[72%]">
+    <path d="M4 5h8l4 13 4-13h8L16 29 4 5Z" fill="currentColor"/>
+    <path d="M14 5h6l-3 9-3-9Z" fill="#BFDBFE"/>
+    <path d="m16 20 2 5 2-5" stroke="#E0F2FE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</span>
