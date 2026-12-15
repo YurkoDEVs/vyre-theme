@@ -1,14 +1,15 @@
 {
-  "name": "Vyre",
-  "description": "A refined blue storefront for premium game tools.",
-  "author": "Vyre",
+  "name": "Blazed",
+  "description": "A clean black, white and orange storefront for premium game tools.",
+  "author": "Blazed",
   "tags": [
     "gaming",
     "digital tools",
-    "blue"
+    "orange",
+    "minimal"
   ],
-  "version": "1.5.7",
-  "changelog": "Vyre blue storefront: deep navy surfaces, electric blue accents, and a branded home page.",
+  "version": "2.0.0",
+  "changelog": "Rebrand to Blazed: black and white surfaces, orange accent, slogan hero, product media, status board, why-choose-us and closing call to action.",
   "status": "published",
   "extends": "starter@1.5.7",
   "settings": [
@@ -16,21 +17,28 @@
       "id": "accent_color",
       "type": "color",
       "label": "Accent colour",
-      "default": "#4C9AFF"
+      "default": "#FF6B1A"
     },
     {
       "id": "hero_heading",
       "type": "text",
-      "label": "Heading",
+      "label": "Slogan",
       "group": "Home page",
-      "default": "Precision starts here."
+      "default": "Advantage? Get Blazed."
+    },
+    {
+      "id": "hero_highlight",
+      "type": "text",
+      "label": "Part of the slogan painted in the accent colour",
+      "group": "Home page",
+      "default": "Blazed."
     },
     {
       "id": "hero_text",
       "type": "textarea",
-      "label": "Text under the heading",
+      "label": "Text under the slogan",
       "group": "Home page",
-      "default": "A focused catalog of premium game tools, with compatibility, access, and update details made clear."
+      "default": "Premium game tools built to stay ahead. Instant delivery, constant updates, real support."
     },
     {
       "id": "show_customer_count",
@@ -45,6 +53,154 @@
       "label": "Show the category filter",
       "group": "Home page",
       "default": true
+    },
+    {
+      "id": "show_media",
+      "type": "boolean",
+      "label": "Show the media section",
+      "group": "Media",
+      "default": true
+    },
+    {
+      "id": "media_heading",
+      "type": "text",
+      "label": "Media heading",
+      "group": "Media",
+      "default": "See it in action."
+    },
+    {
+      "id": "media_video_url",
+      "type": "text",
+      "label": "YouTube video link (optional)",
+      "group": "Media",
+      "default": ""
+    },
+    {
+      "id": "media_image_1",
+      "type": "image",
+      "label": "Showcase image 1",
+      "group": "Media"
+    },
+    {
+      "id": "media_image_2",
+      "type": "image",
+      "label": "Showcase image 2",
+      "group": "Media"
+    },
+    {
+      "id": "media_image_3",
+      "type": "image",
+      "label": "Showcase image 3",
+      "group": "Media"
+    },
+    {
+      "id": "media_image_4",
+      "type": "image",
+      "label": "Showcase image 4",
+      "group": "Media"
+    },
+    {
+      "id": "media_image_5",
+      "type": "image",
+      "label": "Showcase image 5",
+      "group": "Media"
+    },
+    {
+      "id": "media_image_6",
+      "type": "image",
+      "label": "Showcase image 6",
+      "group": "Media"
+    },
+    {
+      "id": "show_status",
+      "type": "boolean",
+      "label": "Show the status board",
+      "group": "Status",
+      "default": true
+    },
+    {
+      "id": "status_heading",
+      "type": "text",
+      "label": "Status heading",
+      "group": "Status",
+      "default": "Product status."
+    },
+    {
+      "id": "status_items",
+      "type": "textarea",
+      "label": "Status lines, one per line as: Name | status | note (status: undetected, updating, testing, detected, offline). Leave empty to list every product with the default status.",
+      "group": "Status",
+      "default": ""
+    },
+    {
+      "id": "status_default",
+      "type": "select",
+      "label": "Default status for products not listed above",
+      "group": "Status",
+      "default": "undetected",
+      "options": [
+        { "value": "undetected", "label": "Undetected" },
+        { "value": "updating", "label": "Updating" },
+        { "value": "testing", "label": "Testing" },
+        { "value": "detected", "label": "Detected" },
+        { "value": "offline", "label": "Offline" }
+      ]
+    },
+    {
+      "id": "status_updated",
+      "type": "text",
+      "label": "Last checked note (optional, e.g. \"Checked 2 hours ago\")",
+      "group": "Status",
+      "default": ""
+    },
+    {
+      "id": "show_why",
+      "type": "boolean",
+      "label": "Show \"Why choose us\"",
+      "group": "Why choose us",
+      "default": true
+    },
+    {
+      "id": "why_heading",
+      "type": "text",
+      "label": "Heading",
+      "group": "Why choose us",
+      "default": "Why Choose Us?"
+    },
+    {
+      "id": "why_items",
+      "type": "textarea",
+      "label": "Reasons, one per line as: Title | description",
+      "group": "Why choose us",
+      "default": "Instant delivery | Your key lands the second payment clears. No waiting, no tickets.\nBuilt to stay hidden | Every build is tested before release and patched fast when games update.\nReal support | Humans on the other end, ready to help with setup and anything after.\nConstant updates | New features and fixes ship continuously, included with your access."
+    },
+    {
+      "id": "show_cta",
+      "type": "boolean",
+      "label": "Show the closing call to action",
+      "group": "Call to action",
+      "default": true
+    },
+    {
+      "id": "cta_heading",
+      "type": "text",
+      "label": "Heading",
+      "group": "Call to action",
+      "default": "Give Blazed a chance."
+    },
+    {
+      "id": "cta_text",
+      "type": "text",
+      "label": "Line under the heading",
+      "group": "Call to action",
+      "default": "You will not regret it."
+    },
+    {
+      "id": "cta_button",
+      "type": "text",
+      "label": "Button label",
+      "group": "Call to action",
+      "default": "Browse products"
     }
   ]
 }

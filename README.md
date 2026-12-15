@@ -1,4 +1,15 @@
-# Novinzo starter theme
+# Blazed — Novinzo theme
+
+Black, white and orange storefront for Blazed. Home page order: slogan → products → media →
+status board → why choose us → closing call to action. Everything is editable under
+**Settings → Theme → Theme settings** (groups: Home page, Media, Status, Why choose us,
+Call to action).
+
+Status lines use `Name | status | note`, one per line. Status is `undetected`, `updating`,
+`testing`, `detected` or `offline`. If you leave it empty, every product is listed with the
+default status. "Why choose us" lines use `Title | description`.
+
+## Novinzo starter notes
 
 The starter theme for [Novinzo](https://novinzo.com) storefronts: Liquid templates styled
 with Tailwind CSS, deployed to your store by GitHub Actions on every push to `main`.
